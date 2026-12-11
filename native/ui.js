@@ -1,11 +1,17 @@
 import { createContext, useContext } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Image } from 'expo-image';
 import artwork from './artwork';
 
 export const colors = { paper: '#f0f0f0', ink: '#001226', muted: '#5b5b5b', light: '#acacac', hint: '#7e8a9b', rise: '#00b86a', fall: '#fe3543' };
 export const gutter = 24;
+export const previewWidth = 430;
 export const Geist = createContext(false);
+
+export function useWalletWidth() {
+  const { width } = useWindowDimensions();
+  return Platform.OS === 'web' ? Math.min(width, previewWidth) : width;
+}
 
 export function Label({ children, size = 16, weight = 500, color = colors.ink, style, ...props }) {
   const geist = useContext(Geist);

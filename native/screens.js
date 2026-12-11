@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import data from './wallet-data.cjs';
-import { Button, CoinIcon, CoinRow, colors, gutter, Icon, Label, Layer, Periods, Separator, Tabs, ui } from './ui';
+import { Button, CoinIcon, CoinRow, colors, gutter, Icon, Label, Layer, Periods, Separator, Tabs, ui, useWalletWidth } from './ui';
 import { useMotionProgress } from './motion';
 
 const avatar = '#d9615e';
@@ -15,7 +15,7 @@ const settingsRows = [
 ];
 
 function Chart({ solana = false, period }) {
-  const { width } = useWindowDimensions();
+  const width = useWalletWidth();
   const reveal = useMotionProgress({ duration: 0.4, ease: 'easeOut' });
   const chartHeight = solana ? 215 : 235;
   return <View accessible accessibilityRole="image" accessibilityLabel={`${solana ? 'Solana price' : 'Portfolio balance'} trend over ${period}`}

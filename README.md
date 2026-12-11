@@ -23,3 +23,7 @@ npx expo export --platform all
 ```
 
 The wallet uses local sample data. The Send flow simulates a transfer and populates the session's transaction history. Receive, Swap, and Buy show demo messages. The earlier HTML prototype remains available as a design reference.
+
+## Browser preview
+
+`npm run build:web` exports the same React Native screens to `dist` using React Native Web. The Vercel project uses that directory for the public preview. The dashboard is the default screen, including at `/#wallet-dashboard`.

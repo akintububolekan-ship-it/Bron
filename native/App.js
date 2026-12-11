@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Animated, BackHandler, Modal, Pressable, StyleSheet, Switch, TextInput, useWindowDimensions, View } from 'react-native';
+import { Animated, BackHandler, Modal, Platform, Pressable, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { BlurTargetView, BlurView } from 'expo-blur';
@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import data from './wallet-data.cjs';
 import { Dashboard, Explore, History, Settings, Solana } from './screens';
 import { Review, SendAmount, SpeedChoices, Success } from './transfer';
-import { Button, colors, Geist, Icon, Label, Layer, Primary, ui } from './ui';
+import { Button, colors, Geist, Icon, Label, Layer, previewWidth, Primary, ui, useWalletWidth } from './ui';
 import { playMotion, ReducedMotion, useGlide, useMotionProgress, useReducedMotionPreference } from './motion';
 
 const sectionNames = ['Wallet dashboard', 'Explore', 'Wallet settings'];
@@ -123,7 +123,7 @@ function EditWallet({ name, currency, save }) {
 
 function WalletApp() {
   const reduced = useContext(ReducedMotion);
-  const { width } = useWindowDimensions();
+  const width = useWalletWidth();
   const blurTarget = useRef(null);
   const [section, setSection] = useState(0);
   const [slide, setSlide] = useState(null);
@@ -254,7 +254,7 @@ function WalletApp() {
   }
 
   const visibleSections = slide ? [slide.previous, section] : [section];
-  return <SafeAreaView style={ui.page} edges={['top', 'bottom', 'left', 'right']}>
+  return <SafeAreaView style={[ui.page, Platform.OS === 'web' && styles.webPreview]} edges={['top', 'bottom', 'left', 'right']}>
     <StatusBar style="dark" />
     {screen === 'wallet' && <>
       <BlurTargetView ref={blurTarget} style={styles.walletFrame} pointerEvents={menu ? 'none' : 'auto'}
@@ -309,6 +309,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  webPreview: { alignSelf: 'center', width: '100%', maxWidth: previewWidth, overflow: 'hidden' },
   walletFrame: { flex: 1, overflow: 'hidden' },
   bottom: { position: 'absolute', left: 24, right: 21, bottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   nav: { width: 173, height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 11 },
