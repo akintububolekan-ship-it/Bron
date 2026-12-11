@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f0f0f0">
+    <title>Bron Wallet</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="status" aria-hidden="true">
+      <span>2:36</span>
+      <img src="assets/status.svg" alt="" draggable="false">
+      <div class="confirmation-pill" hidden>
+        <span class="confirmation-icon">
+          <span class="confirmation-face"></span>
+          <span class="confirmation-check"></span>
+        </span>
+        <span class="confirmation-label"></span>
+      </div>
+    </div>
+    <span id="confirmation-status" class="visually-hidden" role="status"></span>
+    <div id="app"></div>
+  </body>
+</html>

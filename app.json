@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Bron",
+    "slug": "bron-wallet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.bronwallet.prototype"
+    },
+    "android": {
+      "package": "com.bronwallet.prototype"
+    },
+    "plugins": [
+      "expo-image",
+      "expo-font"
+    ]
+  }
+}
