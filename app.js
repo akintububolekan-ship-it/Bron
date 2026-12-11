@@ -33,7 +33,7 @@ const speeds = [
   { name: 'Priority', eta: '50sec', fee: 2.72, icon: 'priority' },
 ];
 const presets = ['0.1', '0.2', '0.5', '0.8', '1.0', '1.5'];
-const startRoute = 'wallet-dashboard';
+const startRoute = 'send-usd';
 const maxFractionDigits = 5;
 const walletBalanceUsd = 5034.0245;
 const maximum = { usd: (Math.floor(walletBalanceUsd * 100) / 100).toFixed(2), eth: '300' };
@@ -913,7 +913,7 @@ const actions = {
   start: () => navigate(`send-${state.sendUnit}`),
   'start-eth': () => navigate('send-eth'),
   'new-transfer': () => navigate('send-usd'),
-  'return-home': () => navigate(startRoute),
+  'return-home': () => navigate('wallet-dashboard'),
   activity: () => {
     if (frame.figmaNode) navigate('transaction-history', { fromWallet: true });
     else navigate(frame.pending ? 'review' : 'success');

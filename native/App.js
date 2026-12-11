@@ -131,7 +131,7 @@ function WalletApp() {
   const stopSlide = useRef(null);
   const stopConfirm = useRef(null);
   const nextSection = useRef(null);
-  const [screen, setScreen] = useState('wallet');
+  const [screen, setScreen] = useState('send');
   const [walletTab, setWalletTab] = useState('Dashboard');
   const [exploreTab, setExploreTab] = useState('Watchlist');
   const [period, setPeriod] = useState('1H');

@@ -1,6 +1,6 @@
 # Bron Wallet
 
-Bron is an Expo and React Native app for iOS and Android. The app opens on the wallet dashboard. The bottom navigation opens Explore and Settings, and **+** opens the quick-action menu. Select Solana in Explore or Coins to see its details.
+Bron is an Expo and React Native app for iOS and Android. The app opens on Send with a USD amount of zero. Tap Back to reach the wallet dashboard. The bottom navigation opens Explore and Settings, and **+** opens the quick-action menu. Select Solana in Explore or Coins to see its details.
 
 ## Run locally
 
@@ -26,4 +26,4 @@ The wallet uses local sample data. The Send flow simulates a transfer and popula
 
 ## Browser preview
 
-`npm run build:web` exports the same React Native screens to `dist` using React Native Web. The Vercel project uses that directory for the public preview. The dashboard is the default screen, including at `/#wallet-dashboard`.
+`npm run build:web` exports the same React Native screens to `dist` using React Native Web. The Vercel project uses that directory for the public preview. The preview opens on Send, including from the existing shared link.
